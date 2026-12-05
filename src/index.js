@@ -3,7 +3,6 @@ import {createBrowserRouter,RouterProvider,} from "react-router-dom";
 import App from "./App";
 import { AllData } from "./Data/AllData";
 import AllCategory from "./Category/AllCategory";
-import AllListing from "./Listing/AllListing";
 import AllContact from "./ContactUs/AllContact";
 import AllProducts from "./Products/AllProducts";
 import AllSingleProduct from "./SingleProduct/AllSingleProduct";
@@ -20,10 +19,6 @@ const router = createBrowserRouter([
   {
     path: "Category",
     element: <AllCategory/>,
-  },
-  {
-    path: "Listing",
-    element: <AllListing/>,
   },
   {
     path: "ContactUs",

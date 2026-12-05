@@ -39,7 +39,7 @@ return(
                                   </a>
                                   <div className="hover-content">
                                       <div className="main-white-button">
-                                        <a href="contact.html">
+                                        <a href="/ContactUs">
                                           <i className="fa fa-eye text-info"  /><span style={{color : "#23833b" , fontSize : "20px"}}>Contact
                                           Now</span>
                                         </a>
@@ -50,13 +50,13 @@ return(
                                     <a href="#">
                                       <h4>{item.title}</h4>
                                     </a>
-                                    <h6 style={{color: "#964747"}}>by: Real ESTATE Agent</h6>
+                                    
                                     <span className="price">
                                       
-                                      <h4 style={{color : "#72b6dd"}}>{item.price}$</h4> / month included tax<br />
+                                      <h4 style={{color : "#72b6dd"}}>{item.price}$</h4><br />
                                     </span>
                                     <span className="details" style={{color : "#55d87c"}}>
-                                      Details: <em>860 sq ft</em>
+                                      
                                     </span>
                                     <br />  
                                     <h3 style={{color : "#b42083"}}>{item.category}</h3>

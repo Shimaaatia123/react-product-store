@@ -28,9 +28,7 @@ function Navbar() {
             <li>
               <NavLink to="/Category">Category</NavLink>
             </li>
-            <li>
-              <NavLink to="/listing">Listing</NavLink>
-            </li>
+            
             <li>
               <NavLink to="/ContactUs">Contact Us</NavLink>
             </li>
