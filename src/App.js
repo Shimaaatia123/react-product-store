@@ -4,6 +4,7 @@ import Navbar from "./Components/Navbar";
 import Banner from "./Home/Banner";
 import Popular from "./Home/Popular";
 import Recent from "./Home/Recent";
+import Highlights from "./Home/Highlights";
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
      <Banner/>
      <Popular/>
      <Recent/>
+     <Highlights/>
      <Footer/>
     </CartProvider>
   );

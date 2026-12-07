@@ -1,113 +1,103 @@
- import React from 'react'
- 
- function Footer() {
-   return (
-     <div>
-     <footer>
-     <div className="container">
-    <div className="row">
-      <div className="col-lg-4">
-        <div className="about">
-          <div className="logo">
-            <img src="assets/images/black-logo.png" alt="Plot Listing" />
-          </div>
-          <p>
-            If you consider that{" "}
-            <a
-              rel="nofollow"
-              href="https://templatemo.com/tm-564-plot-listing"
-              target="_parent"
-            >
-              Plot Listing template
-            </a>{" "}
-            is useful for your website, please{" "}
-            <a
-              rel="nofollow"
-              href="https://www.paypal.me/templatemo"
-              target="_blank"
-            >
-              support us
-            </a>{" "}
-            a little via PayPal.
-          </p>
-        </div>
-      </div>
-      <div className="col-lg-4">
-        <div className="helpful-links">
-          <h4>Helpful Links</h4>
-          <div className="row">
-            <div className="col-lg-6 col-sm-6">
-              <ul>
-                <li>
-                  <a href="#">Categories</a>
-                </li>
-                <li>
-                  <a href="#">Reviews</a>
-                </li>
-                <li>
-                  <a href="#">Listing</a>
-                </li>
-                <li>
-                  <a href="#">Contact Us</a>
-                </li>
-              </ul>
-            </div>
-            <div className="col-lg-6">
-              <ul>
-                <li>
-                  <a href="#">About Us</a>
-                </li>
-                <li>
-                  <a href="#">Awards</a>
-                </li>
-                <li>
-                  <a href="#">Useful Sites</a>
-                </li>
-                <li>
-                  <a href="#">Privacy Policy</a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="col-lg-4">
-        <div className="contact-us">
-          <h4>Contact Us</h4>
-          <p>27th Street of New Town, Digital Villa</p>
-          <div className="row">
-            <div className="col-lg-6">
-              <a href="#">010-020-0340</a>
-            </div>
-            <div className="col-lg-6">
-              <a href="#">090-080-0760</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="col-lg-12">
-        <div className="sub-footer">
-          <p>
-            Copyright © 2021 Plot Listing Co., Ltd. All Rights Reserved.
-            <br />
-            Design:{" "}
-            <a
-              rel="nofollow"
-              href="https://templatemo.com"
-              title="CSS Templates"
-            >
-              TemplateMo
-            </a>
-          </p>
-        </div>
-      </div>
-    </div>
-     </div>
-     </footer>
+import { Link } from "react-router";
 
-     </div>
-   )
- }
- 
- export default Footer
-  
+function Footer() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="ps-footer">
+      <div className="container">
+        <div className="ps-footer-grid">
+          <div className="ps-footer-brand">
+            <Link to="/" className="ps-footer-logo">
+              <span className="ps-footer-mark" aria-hidden="true">
+                P
+              </span>
+              Product Store
+            </Link>
+            <p>
+              A demo online store built with React. Browse categories, check
+              the details of every product and manage your cart.
+            </p>
+          </div>
+
+          <nav className="ps-footer-col" aria-label="Explore">
+            <h4>Explore</h4>
+            <ul>
+              <li>
+                <Link to="/">Home</Link>
+              </li>
+              <li>
+                <Link to="/Category">Category</Link>
+              </li>
+              <li>
+                <Link to="/Products">Products</Link>
+              </li>
+              <li>
+                <Link to="/Shopping">Shop</Link>
+              </li>
+            </ul>
+          </nav>
+
+          <nav className="ps-footer-col" aria-label="Support">
+            <h4>Support</h4>
+            <ul>
+              <li>
+                <Link to="/ContactUs">Contact Us</Link>
+              </li>
+              <li>
+                <Link to="/Cart">Your Cart</Link>
+              </li>
+            </ul>
+          </nav>
+
+          <div className="ps-footer-col ps-footer-project">
+            <h4>About the project</h4>
+            <ul className="ps-footer-tags">
+              <li>React</li>
+              <li>React Router</li>
+              <li>Axios</li>
+              <li>Context API</li>
+              <li>react-use-cart</li>
+              <li>Bootstrap</li>
+            </ul>
+            <ul className="ps-footer-links">
+              <li>
+                <a
+                  href="https://github.com/Shimaaatia123/react-product-store"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View source on GitHub →
+                </a>
+              </li>
+              <li>
+                <a href="mailto:shaimaa.attia.dev26@gmail.com">
+                  shaimaa.attia.dev26@gmail.com
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="ps-footer-bottom">
+          <span>
+            © {year} Product Store. Built by Shaimaa Attia.
+          </span>
+          <span>
+            Design based on the{" "}
+            <a
+              href="https://templatemo.com/tm-564-plot-listing"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Plot Listing
+            </a>{" "}
+            template by TemplateMo.
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default Footer;
