@@ -8,6 +8,7 @@ import AllSingleProduct from "./SingleProduct/AllSingleProduct";
 import AllShopping from "./Shopping/AllShopping";
 import AllCart from "./Cart/AllCart";
 import AllFavourites from "./Favourites/AllFavourites";
+import AllAbout from "./About/AllAbout";
 import ScrollToTop from "react-scroll-to-top";
 
 
@@ -43,6 +44,10 @@ const router = createBrowserRouter([
   {
     path: "Favourites",
     element: <AllFavourites/>,
+  },
+  {
+    path: "About",
+    element: <AllAbout/>,
   },
 ]);
 

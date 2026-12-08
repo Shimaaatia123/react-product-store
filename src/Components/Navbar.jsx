@@ -8,6 +8,7 @@ const links = [
   { to: "/Category", label: "Category" },
   { to: "/Shopping", label: "Shop" },
   { to: "/Favourites", label: "Favourites", badge: true },
+  { to: "/About", label: "About" },
   { to: "/ContactUs", label: "Contact Us" },
 ];
 
