@@ -2720,7 +2720,7 @@ textarea:focus-visible {
 .ps-cartpage .ps-ico { flex: none; }
 
 /* "6 items" pill */
-.ps-cart-count {
+.ps-cartpage-count {
   display: inline-flex; align-items: center; gap: 8px;
   margin: 6px 0 0; padding: 7px 14px 7px 12px;
   border-radius: 999px; font-weight: 700; font-size: 14px; line-height: 1.2;

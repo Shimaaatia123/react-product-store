@@ -82,7 +82,7 @@ export default function CartView() {
       <div className="container">
         <div className="ps-cart-head">
           <h1>Your cart</h1>
-          <p className="ps-cart-count">
+          <p className="ps-cartpage-count">
             <BagIcon />
             {totalItems} {totalItems === 1 ? "item" : "items"}
           </p>
