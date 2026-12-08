@@ -29,8 +29,10 @@ function Popular() {
         <Reveal>
           <div className="ps-heading">
             <span className="ps-kicker">Shop by category</span>
-            <h2>Find what you need, faster</h2>
-            <p>Pick a category to start exploring the collection.</p>
+          <h2>
+            Find what you <span className="ps-grad">need, faster</span>
+          </h2>
+        <p>Pick a category to start exploring the collection.</p>
           </div>
         </Reveal>
 
@@ -41,7 +43,10 @@ function Popular() {
               ))
             : categories.map((c, index) => (
                 <Reveal key={c.name} delay={(index % 4) * 80}>
-                  <Link to="/Products" className="ps-cat-card">
+                  <Link
+                  to={`/Shopping?category=${encodeURIComponent(c.name)}`}
+                  className="ps-cat-card"
+                  >
                     <span className="ps-cat-img">
                       {c.image && <img src={c.image} alt="" loading="lazy" />}
                     </span>

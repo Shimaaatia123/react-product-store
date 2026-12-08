@@ -5,7 +5,6 @@ import { useCart } from "react-use-cart";
 const links = [
   { to: "/", label: "Home", end: true },
   { to: "/Category", label: "Category" },
-  { to: "/Products", label: "Products" },
   { to: "/Shopping", label: "Shop" },
   { to: "/ContactUs", label: "Contact Us" },
 ];

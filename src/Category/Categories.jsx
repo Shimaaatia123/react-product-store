@@ -1,586 +1,77 @@
-import React from 'react'
+import { useContext, useMemo } from "react";
+import { Link } from "react-router";
+import { Apivalue } from "../Data/AllData";
+import Reveal from "../Components/Reveal";
 
 function Categories() {
+  const api = useContext(Apivalue);
+
+  const categories = useMemo(() => {
+    const list = Array.isArray(api) ? api : [];
+    const map = new Map();
+
+    list.forEach((p) => {
+      if (!p.category) return;
+      if (!map.has(p.category)) map.set(p.category, []);
+      map.get(p.category).push(p);
+    });
+
+    return Array.from(map, ([name, products]) => {
+      const prices = products.map((p) => Number(p.price)).filter((n) => !Number.isNaN(n));
+      const ratings = products.map((p) => Number(p.rating)).filter((n) => !Number.isNaN(n));
+      return {
+        name,
+        count: products.length,
+        from: prices.length ? Math.min(...prices) : null,
+        rating: ratings.length
+          ? ratings.reduce((sum, n) => sum + n, 0) / ratings.length
+          : null,
+        thumbs: products.map((p) => p.thumbnail).filter(Boolean).slice(0, 3),
+      };
+    });
+  }, [api]);
+
   return (
-  <div>
-      <div className="category-post">
+    <section className="ps-section ps-cats">
       <div className="container">
-    <div className="row">
-      <div className="col-lg-12">
-        <div className="naccs">
-          <div className="grid">
-            <div className="row">
-              <div className="col-lg-12">
-                <div className="menu">
-                  <div className="first-thumb active">
-                    <div className="thumb">
-                      <span className="icon">
-                        <img src="assets/images/search-icon-01.png" alt="" />
-                        <h4>Apartments</h4>
+        <div className="ps-cats-grid">
+          {categories.length === 0
+            ? [0, 1, 2, 3].map((i) => (
+                <div key={i} className="ps-skeleton ps-cats-skeleton"></div>
+              ))
+            : categories.map((c, index) => (
+                <Reveal key={c.name} delay={(index % 2) * 80}>
+                  <Link
+                    to={`/Shopping?category=${encodeURIComponent(c.name)}`}
+                    className="ps-cats-card"
+                  >
+                    <span className="ps-cats-thumbs" aria-hidden="true">
+                      {c.thumbs.map((src, i) => (
+                        <img key={i} src={src} alt="" loading="lazy" />
+                      ))}
+                    </span>
+                    <span className="ps-cats-body">
+                      <strong>{c.name}</strong>
+                      <span className="ps-cats-meta">
+                        {c.count} {c.count === 1 ? "product" : "products"}
+                        {c.from !== null && <> · From ${c.from.toFixed(2)}</>}
+                        {c.rating !== null && <> · ★ {c.rating.toFixed(1)}</>}
                       </span>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="thumb">
-                      <span className="icon">
-                        <img src="assets/images/search-icon-02.png" alt="" />
-                        <h4>Food &amp; Life</h4>
-                      </span>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="thumb">
-                      <span className="icon">
-                        <img src="assets/images/search-icon-03.png" alt="" />
-                        <h4>Cars</h4>
-                      </span>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="thumb">
-                      <span className="icon">
-                        <img src="assets/images/search-icon-04.png" alt="" />
-                        <h4>Shopping</h4>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="last-thumb">
-                    <div className="thumb">
-                      <span className="icon">
-                        <img src="assets/images/search-icon-05.png" alt="" />
-                        <h4>Traveling</h4>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="col-lg-12">
-                <ul className="nacc">
-                  <li className="active">
-                    <div>
-                      <div className="thumb">
-                        <div className="row">
-                          <div className="col-lg-12">
-                            <div className="top-content">
-                              <div className="row">
-                                <div className="col-lg-6">
-                                  <div className="top-icon">
-                                    <span className="icon">
-                                      <img
-                                        src="assets/images/search-icon-01.png"
-                                        alt=""
-                                      />
-                                      <h4>Apartments</h4>
-                                    </span>
-                                  </div>
-                                </div>
-                                <div className="col-lg-6">
-                                  <div className="main-white-button">
-                                    <a href="#">
-                                      <i className="fa fa-plus" /> Check Our
-                                      Listings
-                                    </a>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="col-lg-12">
-                            <div className="description">
-                              <div className="row">
-                                <div className="col-lg-9">
-                                  <h4>Description for Apartments</h4>
-                                  <p>
-                                    If you feel that Plot Listing HTML template
-                                    is useful, please{" "}
-                                    <a
-                                      rel="nofollow"
-                                      href="https://www.paypal.me/templatemo"
-                                      target="_blank"
-                                    >
-                                      support us
-                                    </a>{" "}
-                                    a little via PayPal. You are allowed to use
-                                    this template for your commercial websites.
-                                    You are NOT allowed to redistribute this
-                                    template ZIP file on any Free CSS collection
-                                    websites. You may contact us for more
-                                    information. Thank you.
-                                  </p>
-                                </div>
-                                <div className="col-lg-3">
-                                  <div className="text-icon">
-                                    <h4>
-                                      <img
-                                        src="assets/images/listing-icon-heading.png"
-                                        alt=""
-                                      />{" "}
-                                      Total Listings
-                                    </h4>
-                                  </div>
-                                  <span className="list-item">
-                                    This Week: 200 Listings &amp; 150 Sales
-                                    <br />
-                                    This Month: 1,800 Listings &amp; 1,560 Sales
-                                    <br />
-                                    This Year: 16,000 Listings &amp; 14,000
-                                    Sales
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="col-lg-12">
-                            <div className="general-info">
-                              <div className="row">
-                                <div className="col-lg-12">
-                                  <h4>General Info. about Apartments</h4>
-                                  <p>
-                                    Lorem ipsum dolor sit amet, consectetur
-                                    adipiscing elit, sed do eiusmod tempor ak
-                                    incididunt ut labore et dolore magna aliqua.
-                                    Quis ipsum suspendisse ultrices gravidat
-                                    doerski. Sed ut perspiciatis unde omnis iste
-                                    natus error sit voluptatem accusantium
-                                    doloremque.
-                                  </p>
-                                  <span className="list-item">
-                                    * Listing should have all the proper
-                                    documents before being checked in.
-                                    <br />
-                                    ** Listing will be checked by our team
-                                    members.
-                                    <br />
-                                    *** After being sold, it should imediately
-                                    be removed from our site and properly
-                                    monitored.
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                  <li>
-                    <div>
-                      <div className="thumb">
-                        <div className="row">
-                          <div className="col-lg-12">
-                            <div className="top-content">
-                              <div className="row">
-                                <div className="col-lg-6">
-                                  <div className="top-icon">
-                                    <span className="icon">
-                                      <img
-                                        src="assets/images/search-icon-02.png"
-                                        alt=""
-                                      />
-                                      <h4>Food &amp; Life</h4>
-                                    </span>
-                                  </div>
-                                </div>
-                                <div className="col-lg-6">
-                                  <div className="main-white-button">
-                                    <a href="#">
-                                      <i className="fa fa-plus" /> Check Our
-                                      Listings
-                                    </a>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="col-lg-12">
-                            <div className="description">
-                              <div className="row">
-                                <div className="col-lg-9">
-                                  <h4>Description for Food and Life</h4>
-                                  <p>
-                                    Plot Listing template is a responsive
-                                    website layout that included four HTML
-                                    pages. Please tell your friends about
-                                    TemplateMo website. You can download and
-                                    apply this template for your dynamic CMS
-                                    websites.
-                                  </p>
-                                  <br />
-                                  <p>
-                                    <strong>Did you know?</strong>
-                                    <br />
-                                    You can get the best free HTML templates on
-                                    Too CSS blog. Visit the blog pages and
-                                    explore fresh and latest website templates.
-                                  </p>
-                                </div>
-                                <div className="col-lg-3">
-                                  <div className="text-icon">
-                                    <h4>
-                                      <img
-                                        src="assets/images/listing-icon-heading.png"
-                                        alt=""
-                                      />{" "}
-                                      Total Listings
-                                    </h4>
-                                  </div>
-                                  <span className="list-item">
-                                    This Week: 124 Listings &amp; 84 Sales
-                                    <br />
-                                    This Month: 1,040 Listings &amp; 720 Sales
-                                    <br />
-                                    This Year: 10,640 Listings &amp; 9,600 Sales
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="col-lg-12">
-                            <div className="general-info">
-                              <div className="row">
-                                <div className="col-lg-12">
-                                  <h4>General Info</h4>
-                                  <p>
-                                    Lorem ipsum dolor sit amet, consectetur
-                                    adipiscing elit, sed do eiusmod tempor ak
-                                    incididunt ut labore et dolore magna aliqua.
-                                    Quis ipsum suspendisse ultrices gravidat
-                                    doerski. Sed ut perspiciatis unde omnis iste
-                                    natus error sit voluptatem accusantium
-                                    doloremque.
-                                  </p>
-                                  <span className="list-item">
-                                    * Listing should have all the proper
-                                    documents before being checked in.
-                                    <br />
-                                    ** Listing will be checked by our team
-                                    members.
-                                    <br />
-                                    *** After being sold, it should imediately
-                                    be removed from our site and properly
-                                    monitored.
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                  <li>
-                    <div>
-                      <div className="thumb">
-                        <div className="row">
-                          <div className="col-lg-12">
-                            <div className="top-content">
-                              <div className="row">
-                                <div className="col-lg-6">
-                                  <div className="top-icon">
-                                    <span className="icon">
-                                      <img
-                                        src="assets/images/search-icon-03.png"
-                                        alt=""
-                                      />
-                                      <h4>Cars</h4>
-                                    </span>
-                                  </div>
-                                </div>
-                                <div className="col-lg-6">
-                                  <div className="main-white-button">
-                                    <a href="#">
-                                      <i className="fa fa-plus" /> Check Our
-                                      Listings
-                                    </a>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="col-lg-12">
-                            <div className="description">
-                              <div className="row">
-                                <div className="col-lg-9">
-                                  <h4>Description about cars</h4>
-                                  <p>
-                                    Lorem ipsum dolor sit amet, consectetur
-                                    adipiscing elit, sed do eiusmod tempor ak
-                                    incididunt ut labore et dolore magna aliqua.
-                                    Quis ipsum suspendisse ultrices gravidat
-                                    doerski. Sed ut perspiciatis unde omnis iste
-                                    natus error sit voluptatem accusantium
-                                    doloremque laudantium, totam rem aperiam,
-                                    eaque ipsa quae ab illo.
-                                  </p>
-                                </div>
-                                <div className="col-lg-3">
-                                  <div className="text-icon">
-                                    <h4>
-                                      <img
-                                        src="assets/images/listing-icon-heading.png"
-                                        alt=""
-                                      />{" "}
-                                      Total Listings
-                                    </h4>
-                                  </div>
-                                  <span className="list-item">
-                                    This Week: 800 Listings &amp; 400 Sales
-                                    <br />
-                                    This Month: 1,600 Listings &amp; 1,200 Sales
-                                    <br />
-                                    This Year: 14,000 Listings &amp; 12,000
-                                    Sales
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="col-lg-12">
-                            <div className="general-info">
-                              <div className="row">
-                                <div className="col-lg-12">
-                                  <h4>General Info. about cars</h4>
-                                  <p>
-                                    Lorem ipsum dolor sit amet, consectetur
-                                    adipiscing elit, sed do eiusmod tempor ak
-                                    incididunt ut labore et dolore magna aliqua.
-                                    Quis ipsum suspendisse ultrices gravidat
-                                    doerski. Sed ut perspiciatis unde omnis iste
-                                    natus error sit voluptatem accusantium
-                                    doloremque.
-                                  </p>
-                                  <span className="list-item">
-                                    * Listing should have all the proper
-                                    documents before being checked in.
-                                    <br />
-                                    ** Listing will be checked by our team
-                                    members.
-                                    <br />
-                                    *** After being sold, it should imediately
-                                    be removed from our site and properly
-                                    monitored.
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                  <li>
-                    <div>
-                      <div className="thumb">
-                        <div className="row">
-                          <div className="col-lg-12">
-                            <div className="top-content">
-                              <div className="row">
-                                <div className="col-lg-6">
-                                  <div className="top-icon">
-                                    <span className="icon">
-                                      <img
-                                        src="assets/images/search-icon-04.png"
-                                        alt=""
-                                      />
-                                      <h4>Shopping</h4>
-                                    </span>
-                                  </div>
-                                </div>
-                                <div className="col-lg-6">
-                                  <div className="main-white-button">
-                                    <a href="#">
-                                      <i className="fa fa-plus" /> Check Our
-                                      Listings
-                                    </a>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="col-lg-12">
-                            <div className="description">
-                              <div className="row">
-                                <div className="col-lg-9">
-                                  <h4>Description about Shopping</h4>
-                                  <p>
-                                    Lorem ipsum dolor sit amet, consectetur
-                                    adipiscing elit, sed do eiusmod tempor ak
-                                    incididunt ut labore et dolore magna aliqua.
-                                    Quis ipsum suspendisse ultrices gravidat
-                                    doerski. Sed ut perspiciatis unde omnis iste
-                                    natus error sit voluptatem accusantium
-                                    doloremque laudantium, totam rem aperiam,
-                                    eaque ipsa quae ab illo.
-                                  </p>
-                                </div>
-                                <div className="col-lg-3">
-                                  <div className="text-icon">
-                                    <h4>
-                                      <img
-                                        src="assets/images/listing-icon-heading.png"
-                                        alt=""
-                                      />{" "}
-                                      Total Listings
-                                    </h4>
-                                  </div>
-                                  <span className="list-item">
-                                    This Week: 150 Listings &amp; 140 Sales
-                                    <br />
-                                    This Month: 1,500 Listings &amp; 1,100 Sales
-                                    <br />
-                                    This Year: 15,000 Listings &amp; 14,000
-                                    Sales
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="col-lg-12">
-                            <div className="general-info">
-                              <div className="row">
-                                <div className="col-lg-12">
-                                  <h4>General Info. for Shopping</h4>
-                                  <p>
-                                    Lorem ipsum dolor sit amet, consectetur
-                                    adipiscing elit, sed do eiusmod tempor ak
-                                    incididunt ut labore et dolore magna aliqua.
-                                    Quis ipsum suspendisse ultrices gravidat
-                                    doerski. Sed ut perspiciatis unde omnis iste
-                                    natus error sit voluptatem accusantium
-                                    doloremque.
-                                  </p>
-                                  <span className="list-item">
-                                    * Listing should have all the proper
-                                    documents before being checked in.
-                                    <br />
-                                    ** Listing will be checked by our team
-                                    members.
-                                    <br />
-                                    *** After being sold, it should imediately
-                                    be removed from our site and properly
-                                    monitored.
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                  <li>
-                    <div>
-                      <div className="thumb">
-                        <div className="row">
-                          <div className="col-lg-12">
-                            <div className="top-content">
-                              <div className="row">
-                                <div className="col-lg-6">
-                                  <div className="top-icon">
-                                    <span className="icon">
-                                      <img
-                                        src="assets/images/search-icon-05.png"
-                                        alt=""
-                                      />
-                                      <h4>Traveling</h4>
-                                    </span>
-                                  </div>
-                                </div>
-                                <div className="col-lg-6">
-                                  <div className="main-white-button">
-                                    <a href="#">
-                                      <i className="fa fa-plus" /> Check Our
-                                      Listings
-                                    </a>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="col-lg-12">
-                            <div className="description">
-                              <div className="row">
-                                <div className="col-lg-9">
-                                  <h4>Description of Traveling</h4>
-                                  <p>
-                                    Lorem ipsum dolor sit amet, consectetur
-                                    adipiscing elit, sed do eiusmod tempor ak
-                                    incididunt ut labore et dolore magna aliqua.
-                                    Quis ipsum suspendisse ultrices gravidat
-                                    doerski. Sed ut perspiciatis unde omnis iste
-                                    natus error sit voluptatem accusantium
-                                    doloremque laudantium, totam rem aperiam,
-                                    eaque ipsa quae ab illo.
-                                  </p>
-                                </div>
-                                <div className="col-lg-3">
-                                  <div className="text-icon">
-                                    <h4>
-                                      <img
-                                        src="assets/images/listing-icon-heading.png"
-                                        alt=""
-                                      />{" "}
-                                      Total Listings
-                                    </h4>
-                                  </div>
-                                  <span className="list-item">
-                                    This Week: 200 Listings &amp; 120 Sales
-                                    <br />
-                                    This Month: 1,400 Listings &amp; 900 Sales
-                                    <br />
-                                    This Year: 14,000 Listings &amp; 12,000
-                                    Sales
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="col-lg-12">
-                            <div className="general-info">
-                              <div className="row">
-                                <div className="col-lg-12">
-                                  <h4>General Info. about Traveling</h4>
-                                  <p>
-                                    Lorem ipsum dolor sit amet, consectetur
-                                    adipiscing elit, sed do eiusmod tempor ak
-                                    incididunt ut labore et dolore magna aliqua.
-                                    Quis ipsum suspendisse ultrices gravidat
-                                    doerski. Sed ut perspiciatis unde omnis iste
-                                    natus error sit voluptatem accusantium
-                                    doloremque.
-                                  </p>
-                                  <span className="list-item">
-                                    * Listing should have all the proper
-                                    documents before being checked in.
-                                    <br />
-                                    ** Listing will be checked by our team
-                                    members.
-                                    <br />
-                                    *** After being sold, it should imediately
-                                    be removed from our site and properly
-                                    monitored.
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
+                      <span className="ps-cats-cta">Browse {c.name} →</span>
+                    </span>
+                  </Link>
+                </Reveal>
+              ))}
+        </div>
+
+        <div className="ps-cats-all">
+          <Link to="/Shopping" className="ps-btn ps-btn-outline">
+            Browse all products
+          </Link>
         </div>
       </div>
-    </div>
-  </div>
-</div>
-
-    </div>
-  )
+    </section>
+  );
 }
 
-export default Categories
-  
+export default Categories;

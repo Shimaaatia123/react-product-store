@@ -30,9 +30,6 @@ function Footer() {
                 <Link to="/Category">Category</Link>
               </li>
               <li>
-                <Link to="/Products">Products</Link>
-              </li>
-              <li>
                 <Link to="/Shopping">Shop</Link>
               </li>
             </ul>
@@ -71,9 +68,15 @@ function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:shaimaa.attia.dev26@gmail.com">
-                  shaimaa.attia.dev26@gmail.com
-                </a>
+              <a className="ps-mail" href="mailto:shaimaa.attia.dev26@gmail.com">
+              <span className="ps-mail-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <path d="m4 7 8 6 8-6" />
+              </svg>
+              </span>
+              <span className="ps-mail-text">shaimaa.attia.dev26@gmail.com</span>
+              </a>
               </li>
             </ul>
           </div>
