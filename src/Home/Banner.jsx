@@ -42,8 +42,8 @@ function Banner() {
                 <Link to="/Shopping" className="ps-btn ps-btn-primary">
                   Shop now
                 </Link>
-                <Link to="/Products" className="ps-btn ps-btn-ghost">
-                  Browse products
+                <Link to="/Shopping?sort=rating" className="ps-btn ps-btn-ghost">
+                  Top rated picks
                 </Link>
               </div>
 

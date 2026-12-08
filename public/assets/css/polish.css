@@ -2960,3 +2960,42 @@ textarea:focus-visible {
   .ps-ct-note button { padding: 14px; font-size: 15px; }
   .ps-ct-note-ans p { padding: 0 14px 16px 14px; }
 }
+
+/* ===== Favourites ===== */
+.ps-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ps-fav {
+  flex: none; width: 34px; height: 34px; margin: -6px -6px -6px 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 50%; background: transparent; color: #7a7894; cursor: pointer;
+  transition: color .2s, background .2s, transform .2s var(--ps-ease);
+}
+.ps-fav:hover { background: #fdecf3; color: #e11d68; }
+.ps-fav:active { transform: scale(.9); }
+.ps-fav.is-on { color: #e11d68; }
+.ps-fav.is-on svg { animation: ps-fav-pop .35s var(--ps-ease); }
+@keyframes ps-fav-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
+
+.ps-favs { display: flow-root; padding: 48px 0 96px; background: #fff; }
+.ps-favs-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.ps-favs-count {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 7px 14px;
+  border-radius: 999px; font-size: 14px; font-weight: 700; line-height: 1.2;
+  color: var(--ps-primary-dark); background: linear-gradient(135deg, #efeaff, #ffe9f2);
+  border: 1px solid var(--ps-line);
+}
+.ps-favs-count svg { color: #e11d68; }
+.ps-favs-confirm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--ps-ink); }
+.ps-favs-confirm button {
+  border: 1px solid var(--ps-line); background: #fff; border-radius: 999px;
+  padding: 6px 12px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600;
+}
+.ps-favs-confirm button:first-of-type { background: #c62828; border-color: #c62828; color: #fff; }
+
+/* Navbar: favourites counter inside the link */
+.ps-link-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 20px; height: 20px; margin-left: 6px; padding: 0 6px;
+  border-radius: 999px; vertical-align: middle;
+  background: linear-gradient(135deg, #e11d68, #8b5cf6);
+  color: #fff; font-size: 11px; font-weight: 800; line-height: 1;
+}

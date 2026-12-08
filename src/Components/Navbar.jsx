@@ -1,16 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, ScrollRestoration, useLocation } from "react-router";
 import { useCart } from "react-use-cart";
+import useFavourites from "../Favourites/useFavourites";
 
 const links = [
   { to: "/", label: "Home", end: true },
   { to: "/Category", label: "Category" },
   { to: "/Shopping", label: "Shop" },
+  { to: "/Favourites", label: "Favourites", badge: true },
   { to: "/ContactUs", label: "Contact Us" },
 ];
 
 function Navbar() {
   const { totalItems } = useCart();
+  const { count: favCount } = useFavourites();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -87,6 +90,12 @@ function Navbar() {
                     }
                   >
                     {item.label}
+                    {item.badge && favCount > 0 && (
+                      <span className="ps-link-count">
+                        {favCount}
+                        <span className="ps-visually-hidden"> saved</span>
+                      </span>
+                    )}
                   </NavLink>
                 </li>
               ))}

@@ -145,6 +145,8 @@ function ProductExplorer() {
               </svg>
               <input
                 type="search"
+                id="ps-search"
+                name="q"
                 value={text}
                 onChange={(event) => setText(event.target.value)}
                 placeholder="Search products"
@@ -155,6 +157,8 @@ function ProductExplorer() {
             <label className="ps-sort">
               <span className="ps-visually-hidden">Sort products</span>
               <select
+                id="ps-sort"
+                name="sort"
                 value={sort}
                 onChange={(event) => update("sort", event.target.value, "featured")}
               >
