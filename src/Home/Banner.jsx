@@ -1,132 +1,98 @@
- import React from 'react'
- 
- function Banner() {
-   return (
-     <div>
-       <div className="main-banner">
-  <div className="container">
-    <div className="row">
-      <div className="col-lg-12">
-        <div className="top-text header-text">
-          <h6>Over 36,500+ Active Listings</h6>
-          <h2>Find Nearby Places &amp; Things</h2>
-        </div>
-      </div>
-      <div className="col-lg-12">
-        <form
-          id="search-form"
-          name="gs"
-          method="submit"
-          role="search"
-          action="#"
-        >
-          <div className="row">
-            <div className="col-lg-3 align-self-center">
-              <fieldset>
-                <select
-                  name="area"
-                  className="form-select"
-                  aria-label="Area"
-                  id="chooseCategory"
-                  onchange="this.form.click()"
-                >
-                  <option selected="">All Areas</option>
-                  <option value="New Village">New Village</option>
-                  <option value="Old Town">Old Town</option>
-                  <option value="Modern City">Modern City</option>
-                </select>
-              </fieldset>
-            </div>
-            <div className="col-lg-3 align-self-center">
-              <fieldset>
-                <input
-                  type="address"
-                  name="address"
-                  className="searchText"
-                  placeholder="Enter a location"
-                  autoComplete="on"
-                  required=""
-                />
-              </fieldset>
-            </div>
-            <div className="col-lg-3 align-self-center">
-              <fieldset>
-                <select
-                  name="price"
-                  className="form-select"
-                  aria-label="Default select example"
-                  id="chooseCategory"
-                  onchange="this.form.click()"
-                >
-                  <option selected="">Price Range</option>
-                  <option value="$100 - $250">$100 - $250</option>
-                  <option value="$250 - $500">$250 - $500</option>
-                  <option value="$500 - $1000">$500 - $1,000</option>
-                  <option value="$1000+">$1,000 or more</option>
-                </select>
-              </fieldset>
-            </div>
-            <div className="col-lg-3">
-              <fieldset>
-                <button className="main-button">
-                  <i className="fa fa-search" /> Search Now
-                </button>
-              </fieldset>
+import { useContext, useMemo } from "react";
+import { Link } from "react-router";
+import { Apivalue } from "../Data/AllData";
+
+function Banner() {
+  const api = useContext(Apivalue);
+
+  const { picks, categoryCount, avgRating } = useMemo(() => {
+    const list = Array.isArray(api) ? api : [];
+    const sorted = [...list].sort(
+      (a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0)
+    );
+    const total = list.reduce((sum, p) => sum + (Number(p.rating) || 0), 0);
+    return {
+      picks: sorted.slice(0, 3),
+      categoryCount: new Set(list.map((p) => p.category)).size,
+      avgRating: list.length ? total / list.length : 0,
+    };
+  }, [api]);
+
+  const hasData = Array.isArray(api) && api.length > 0;
+
+  return (
+    <section className="ps-hero">
+      <span className="ps-blob ps-blob-1" aria-hidden="true"></span>
+      <span className="ps-blob ps-blob-2" aria-hidden="true"></span>
+
+      <div className="container">
+        <div className="row align-items-center">
+          <div className="col-lg-6">
+            <div className="ps-hero-copy header-text">
+              <span className="ps-eyebrow">React Product Store</span>
+              <h1>
+                Discover products you&apos;ll <span className="ps-grad">love</span>
+              </h1>
+              <p>
+                Browse the collection by category, open the details of every
+                product and add your favourites to the cart in one click.
+              </p>
+
+              <div className="ps-hero-actions">
+                <Link to="/Shopping" className="ps-btn ps-btn-primary">
+                  Shop now
+                </Link>
+                <Link to="/Shopping?sort=rating" className="ps-btn ps-btn-ghost">
+                  Top rated picks
+                </Link>
+              </div>
+
+              {hasData && (
+                <ul className="ps-stats">
+                  <li>
+                    <strong>{api.length}</strong>
+                    <span>Products</span>
+                  </li>
+                  <li>
+                    <strong>{categoryCount}</strong>
+                    <span>Categories</span>
+                  </li>
+                  <li>
+                    <strong>{avgRating.toFixed(1)}</strong>
+                    <span>Average rating</span>
+                  </li>
+                </ul>
+              )}
             </div>
           </div>
-        </form>
-      </div>
-      <div className="col-lg-10 offset-lg-1">
-        <ul className="categories">
-          <li>
-            <a href="category.html">
-              <span className="icon">
-                <img src="assets/images/search-icon-01.png" alt="Home" />
-              </span>{" "}
-              Apartments
-            </a>
-          </li>
-          <li>
-            <a href="listing.html">
-              <span className="icon">
-                <img src="assets/images/search-icon-02.png" alt="Food" />
-              </span>{" "}
-              Food &amp; Life
-            </a>
-          </li>
-          <li>
-            <a href="#">
-              <span className="icon">
-                <img src="assets/images/search-icon-03.png" alt="Vehicle" />
-              </span>{" "}
-              Cars
-            </a>
-          </li>
-          <li>
-            <a href="#">
-              <span className="icon">
-                <img src="assets/images/search-icon-04.png" alt="Shopping" />
-              </span>{" "}
-              Shopping
-            </a>
-          </li>
-          <li>
-            <a href="#">
-              <span className="icon">
-                <img src="assets/images/search-icon-05.png" alt="Travel" />
-              </span>{" "}
-              Traveling
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-       </div>
 
-     </div>
-   )
- }
- 
- export default Banner
- 
+          <div className="col-lg-6">
+            {hasData && (
+              <div className="ps-hero-visual" aria-hidden="true">
+                {picks.map((p) => (
+                  <Link
+                    key={p.id}
+                    to={`/singleproduct/${p.id}`}
+                    className="ps-float-card"
+                    tabIndex={-1}
+                  >
+                    <span className="ps-float-img">
+                      <img
+                        src={p.thumbnail || (p.images && p.images[0]) || ""}
+                        alt=""
+                      />
+                    </span>
+                    <span className="ps-float-title">{p.title}</span>
+                    <span className="ps-float-price">${p.price}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default Banner;

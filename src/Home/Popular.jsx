@@ -1,244 +1,71 @@
- import React from 'react'
+import { useContext, useMemo } from "react";
+import { Link } from "react-router";
+import { Apivalue } from "../Data/AllData";
+import Reveal from "../Components/Reveal";
 
- function Popular() {
-   return (
-     <div>
-       <div className="popular-categories">
-  <div className="container">
-    <div className="row">
-      <div className="col-lg-12">
-        <div className="section-heading">
-          <h2>Popular Categories</h2>
-          <h6>Check Them Out</h6>
-        </div>
-      </div>
-      <div className="col-lg-12">
-        <div className="naccs">
-          <div className="grid">
-            <div className="row">
-              <div className="col-lg-3">
-                <div className="menu">
-                  <div className="first-thumb active">
-                    <div className="thumb">
-                      <span className="icon">
-                        <img src="assets/images/search-icon-01.png" alt="" />
-                      </span>
-                      Apartments
-                    </div>
-                  </div>
-                  <div>
-                    <div className="thumb">
-                      <span className="icon">
-                        <img src="assets/images/search-icon-02.png" alt="" />
-                      </span>
-                      Food &amp; Life
-                    </div>
-                  </div>
-                  <div>
-                    <div className="thumb">
-                      <span className="icon">
-                        <img src="assets/images/search-icon-03.png" alt="" />
-                      </span>
-                      Cars
-                    </div>
-                  </div>
-                  <div>
-                    <div className="thumb">
-                      <span className="icon">
-                        <img src="assets/images/search-icon-04.png" alt="" />
-                      </span>
-                      Shopping
-                    </div>
-                  </div>
-                  <div className="last-thumb">
-                    <div className="thumb">
-                      <span className="icon">
-                        <img src="assets/images/search-icon-05.png" alt="" />
-                      </span>
-                      Traveling
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="col-lg-9 align-self-center">
-                <ul className="nacc">
-                  <li className="active">
-                    <div>
-                      <div className="thumb">
-                        <div className="row">
-                          <div className="col-lg-5 align-self-center">
-                            <div className="left-text">
-                              <h4>
-                                One Of The Most Trending Stuffs Right Now!
-                              </h4>
-                              <p>
-                                Plot Listing is a responsive Bootstrap 5 website
-                                template that included 4 different HTML pages.
-                                This template is provided by TemplateMo website.
-                                You can apply this layout for your static or
-                                dynamic CMS websites.
-                              </p>
-                              <div className="main-white-button">
-                                <a href="#">
-                                  <i className="fa fa-eye" /> Discover More
-                                </a>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="col-lg-7 align-self-center">
-                            <div className="right-image">
-                              <img
-                                src="assets/images/tabs-image-01.jpg"
-                                alt=""
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                  <li>
-                    <div>
-                      <div className="thumb">
-                        <div className="row">
-                          <div className="col-lg-5 align-self-center">
-                            <div className="left-text">
-                              <h4>Food and Lifestyle category is here</h4>
-                              <p>
-                                You can feel free to download, edit and apply
-                                this template for your website. Please tell your
-                                friends about TemplateMo website.
-                              </p>
-                              <div className="main-white-button">
-                                <a href="#">
-                                  <i className="fa fa-eye" /> Explore More
-                                </a>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="col-lg-7 align-self-center">
-                            <div className="right-image">
-                              <img
-                                src="assets/images/tabs-image-02.jpg"
-                                alt="Foods on the table"
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                  <li>
-                    <div>
-                      <div className="thumb">
-                        <div className="row">
-                          <div className="col-lg-5 align-self-center">
-                            <div className="left-text">
-                              <h4>Best car rentals for your trips!</h4>
-                              <p>
-                                Did you know? You can get the best free HTML
-                                templates on Too CSS blog. Visit the blog pages
-                                and explore fresh and latest website templates.
-                              </p>
-                              <div className="main-white-button">
-                                <a href="listing.html">
-                                  <i className="fa fa-eye" /> More Listing
-                                </a>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="col-lg-7 align-self-center">
-                            <div className="right-image">
-                              <img
-                                src="assets/images/tabs-image-03.jpg"
-                                alt="cars in the city"
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                  <li>
-                    <div>
-                      <div className="thumb">
-                        <div className="row">
-                          <div className="col-lg-5 align-self-center">
-                            <div className="left-text">
-                              <h4>Shopping List: Images from Unsplash</h4>
-                              <p>
-                                Image credits go to Unsplash website that
-                                provides free stock photos for anyone. Images
-                                used in this Plot Listing template are from
-                                Unsplash.
-                              </p>
-                              <div className="main-white-button">
-                                <a href="#">
-                                  <i className="fa fa-eye" /> Discover More
-                                </a>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="col-lg-7 align-self-center">
-                            <div className="right-image">
-                              <img
-                                src="assets/images/tabs-image-04.jpg"
-                                alt="Shopping Girl"
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                  <li>
-                    <div>
-                      <div className="thumb">
-                        <div className="row">
-                          <div className="col-lg-5 align-self-center">
-                            <div className="left-text">
-                              <h4>Information and Safety Tips for Traveling</h4>
-                              <p>
-                                You are allowed to use this template for your
-                                commercial websites. You are NOT allowed to
-                                redistribute this template ZIP file on any Free
-                                CSS collection websites.
-                              </p>
-                              <div className="main-white-button">
-                                <a
-                                  rel="nofollow"
-                                  href="https://templatemo.com/contact"
-                                >
-                                  <i className="fa fa-eye" /> Read More
-                                </a>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="col-lg-7 align-self-center">
-                            <div className="right-image">
-                              <img
-                                src="assets/images/tabs-image-05.jpg"
-                                alt="Traveling Beach"
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-            </div>
+function Popular() {
+  const api = useContext(Apivalue);
+
+  const categories = useMemo(() => {
+    const list = Array.isArray(api) ? api : [];
+    const map = new Map();
+    list.forEach((p) => {
+      if (!p.category) return;
+      if (!map.has(p.category)) {
+        map.set(p.category, {
+          name: p.category,
+          count: 0,
+          image: p.thumbnail || (p.images && p.images[0]) || "",
+        });
+      }
+      map.get(p.category).count += 1;
+    });
+    return Array.from(map.values());
+  }, [api]);
+
+  return (
+    <section className="ps-section">
+      <div className="container">
+        <Reveal>
+          <div className="ps-heading">
+            <span className="ps-kicker">Shop by category</span>
+          <h2>
+            Find what you <span className="ps-grad">need, faster</span>
+          </h2>
+        <p>Pick a category to start exploring the collection.</p>
           </div>
+        </Reveal>
+
+        <div className="ps-cat-grid">
+          {categories.length === 0
+            ? [0, 1, 2, 3].map((i) => (
+                <div key={i} className="ps-skeleton ps-skeleton-cat"></div>
+              ))
+            : categories.map((c, index) => (
+                <Reveal key={c.name} delay={(index % 4) * 80}>
+                  <Link
+                  to={`/Shopping?category=${encodeURIComponent(c.name)}`}
+                  className="ps-cat-card"
+                  >
+                    <span className="ps-cat-img">
+                      {c.image && <img src={c.image} alt="" loading="lazy" />}
+                    </span>
+                    <span className="ps-cat-info">
+                      <strong>{c.name}</strong>
+                      <small>
+                        {c.count} {c.count === 1 ? "product" : "products"}
+                      </small>
+                    </span>
+                    <span className="ps-cat-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </Reveal>
+              ))}
         </div>
       </div>
-    </div>
-  </div>
-       </div>
+    </section>
+  );
+}
 
-     </div>
-   )
- }
- 
- export default Popular
-       
+export default Popular;
