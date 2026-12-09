@@ -233,7 +233,7 @@ The project started from **Plot Listing (Template 564)**, a free template by [Te
 **Shaimaa Attia**  
 Junior Full-Stack Developer (PHP, Laravel, React)
 
-React Product Store began as my Front-End graduation project in a 170-hour Full-Stack diploma and was then improved on my own as a portfolio piece. My backend work is in Laravel, including [Certified](https://github.com/Shimaaatia123/certified).
+React Product Store began as my Front-End graduation project in a 172-hour Full-Stack diploma and was then improved on my own as a portfolio piece. My backend work is in Laravel, including [Certified](https://github.com/Shimaaatia123/certified).
 
 - GitHub: https://github.com/Shimaaatia123
 - LinkedIn: https://www.linkedin.com/in/shaimaa-attia-5073a43a4/
